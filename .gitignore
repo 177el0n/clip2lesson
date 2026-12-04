@@ -1,0 +1,30 @@
+# Secrets
+.env
+
+# Generated lessons and downloaded media (never commit these)
+output/
+downloads/
+*.mp4
+*.m4a
+*.webm
+*.mkv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Gradio
+.gradio/
+flagged/

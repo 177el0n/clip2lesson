@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "source_url": "https://www.youtube.com/watch?v=example",
+    "original_title": "Attention in 3 minutes (sample)",
+    "uploader": "example",
+    "duration": 185,
+    "model": "sample/hand-written",
+    "mode": "whisper"
+  },
+  "lesson": {
+    "title": "3分でわかる Attention の仕組み",
+    "summary": "Transformer の中心にある self-attention を、Query・Key・Value の3つのベクトルで説明します。各トークンが文中のどのトークンに注目すべきかを、類似度スコアから重みとして計算するのが要点です。",
+    "level": "beginner",
+    "key_points": [
+      "Self-attention は各トークンが他の全トークンを参照して表現を更新する仕組み",
+      "Query と Key の内積で関連度を測り、softmax で重みにする",
+      "重みで Value を加重平均したものが出力になる",
+      "Multi-head attention は異なる観点の attention を並列に行う"
+    ],
+    "sections": [
+      {
+        "heading": "なぜ attention が必要なのか",
+        "start": 0,
+        "end": 40,
+        "explanation": "文の意味は、単語どうしの関係で決まります。たとえば「it」が何を指すかは、離れた位置にある名詞を見ないと分かりません。\n\nRNN は単語を順番に処理するため、遠い単語の情報が薄れがちでした。注意機構 (attention) は、すべての単語どうしを直接比較することでこの問題を解決します。",
+        "original": "The meaning of a word depends on its context. Attention lets every token look at every other token directly."
+      },
+      {
+        "heading": "Query・Key・Value",
+        "start": 40,
+        "end": 105,
+        "explanation": "各トークンの埋め込みベクトル (embedding) から、学習可能な行列を使って3つのベクトルを作ります。\n\n**Query** は「自分が探している情報」、**Key** は「自分が持っている情報の見出し」、**Value** は「実際に渡す中身」です。Query と各 Key の内積が大きいほど、そのトークンへの注目度が高くなります。",
+        "original": "Each token produces a query, a key and a value. The dot product of a query with every key tells us how relevant each token is."
+      },
+      {
+        "heading": "softmax で重みにして加重平均",
+        "start": 105,
+        "end": 150,
+        "explanation": "内積スコアを `sqrt(d_k)` で割ってから softmax にかけ、合計が1になる重みに変換します。割るのは、次元が大きいとスコアが大きくなりすぎて softmax が極端になるのを防ぐためです。\n\nこの重みで Value を加重平均したものが、そのトークンの新しい表現になります。",
+        "original": "We scale the scores, apply a softmax, and use the result to take a weighted average of the values."
+      },
+      {
+        "heading": "Multi-head attention",
+        "start": 150,
+        "end": 185,
+        "explanation": "1種類の attention だけでは、文法的な関係と意味的な関係を同時に捉えにくくなります。Multi-head attention では、異なる重み行列を持つ attention を複数並列に計算し、結果を連結します。\n\nそれぞれの head が異なる観点の関係を学習できるのが利点です。",
+        "original": "Multi-head attention runs several attention operations in parallel so each head can focus on a different kind of relationship."
+      }
+    ],
+    "glossary": [
+      { "term": "self-attention", "reading": "自己注意", "definition": "同じ系列内のトークンどうしで attention を計算し、各トークンの表現を更新する仕組み。" },
+      { "term": "attention", "reading": "注意機構", "definition": "入力のどの部分にどれだけ注目するかを重みとして計算し、情報を集約する仕組み。" },
+      { "term": "Transformer", "reading": "トランスフォーマー", "definition": "attention を中心に構成されたニューラルネットワークのアーキテクチャ。現在の LLM の基盤。" },
+      { "term": "Query", "reading": "クエリ", "definition": "注目先を探すためのベクトル。Key との内積で関連度を測る。" },
+      { "term": "Key", "reading": "キー", "definition": "各トークンが持つ情報の見出しにあたるベクトル。" },
+      { "term": "Value", "reading": "バリュー", "definition": "attention の重みで集約される、実際の情報を表すベクトル。" },
+      { "term": "softmax", "reading": "ソフトマックス関数", "definition": "数値の並びを、合計1の確率分布に変換する関数。" },
+      { "term": "embedding", "reading": "埋め込み", "definition": "単語やトークンを固定長の数値ベクトルで表したもの。" },
+      { "term": "Multi-head attention", "reading": "マルチヘッド注意", "definition": "複数の attention を並列に計算し、異なる観点の関係を同時に捉える手法。" },
+      { "term": "RNN", "reading": "再帰型ニューラルネットワーク", "definition": "系列を1要素ずつ順番に処理するニューラルネットワーク。長い依存関係が苦手。" }
+    ],
+    "quiz": [
+      {
+        "question": "Query と Key の内積は何を表していますか？",
+        "choices": ["トークンどうしの関連度", "トークンの出現頻度", "文の長さ", "学習率"],
+        "answer_index": 0,
+        "explanation": "内積が大きいほど Query が探す情報と Key の見出しが一致しており、そのトークンへの注目度が高くなります。"
+      },
+      {
+        "question": "スコアを sqrt(d_k) で割る主な理由は？",
+        "choices": ["計算を速くするため", "softmax が極端な値になるのを防ぐため", "Value の次元を揃えるため", "語彙数を減らすため"],
+        "answer_index": 1,
+        "explanation": "次元が大きいと内積の値が大きくなり、softmax の出力がほぼ0か1に偏って学習しにくくなるためです。"
+      },
+      {
+        "question": "Multi-head attention の利点として正しいものは？",
+        "choices": ["パラメータ数がゼロになる", "系列を順番に処理できる", "異なる観点の関係を並列に捉えられる", "softmax が不要になる"],
+        "answer_index": 2,
+        "explanation": "head ごとに異なる重み行列を持つため、文法的・意味的など異なる種類の関係を同時に学習できます。"
+      }
+    ]
+  }
+}
