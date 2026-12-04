@@ -34,7 +34,10 @@ LLM には **JSON（教材の中身）だけ** を出力させます（[スキ�
 
 ## 必要な環境
 
-- Python 3.10 以上
+- [uv](https://docs.astral.sh/uv/)（推奨。適切なバージョンの Python も自動で用意してくれます）
+  - macOS / Linux：`curl -LsSf https://astral.sh/uv/install.sh | sh`
+  - Windows：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+  - uv を使わない場合は Python 3.10 以上と pip
 - macOS / Windows / Linux
 - [ffmpeg](https://ffmpeg.org/)（推奨。yt-dlp が映像と音声を結合するのに使います）
   - macOS：`brew install ffmpeg`
@@ -42,6 +45,31 @@ LLM には **JSON（教材の中身）だけ** を出力させます（[スキ�
 - いずれかのプロバイダの API キー（Gemini は [Google AI Studio](https://aistudio.google.com/) で無料枠から試せます）
 
 ## インストール
+
+### 使うだけなら（1行）
+
+```bash
+uv tool install "clip2lesson[all] @ git+https://github.com/177el0n/clip2lesson"
+clip2lesson ui
+```
+
+`clip2lesson` コマンドがどこからでも使えるようになります。更新は `uv tool upgrade clip2lesson` です。
+
+### クローンして使う（コードやテンプレートを編集したい場合）
+
+```bash
+git clone https://github.com/177el0n/clip2lesson.git
+cd clip2lesson
+uv sync --all-extras
+uv run clip2lesson ui
+```
+
+コマンドの前に `uv run` を付けて実行します（例：`uv run clip2lesson "<URL>"`）。
+
+必要なものだけ入れることもできます。例：Whisper を使わず Gemini の動画モードだけ使う場合は `uv sync --extra ui --extra gemini`
+
+<details>
+<summary>uv を使わない場合（pip）</summary>
 
 ```bash
 git clone https://github.com/177el0n/clip2lesson.git
@@ -51,7 +79,9 @@ source .venv/bin/activate        # Windows の場合: .venv\Scripts\activate
 pip install -e ".[all]"
 ```
 
-必要なものだけ入れることもできます。例：Whisper を使わず Gemini の動画モードだけ使う場合は `pip install -e ".[ui,gemini]"`
+</details>
+
+> 以下の例は、クローンして uv で入れた場合は `uv run clip2lesson ...` として実行してください。
 
 ## 使い方
 

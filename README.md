@@ -34,7 +34,10 @@ Supported providers: **Gemini**, **Anthropic (Claude)**, **OpenAI**. Adding anot
 
 ## Requirements
 
-- Python 3.10+
+- [uv](https://docs.astral.sh/uv/) (recommended; it also installs a suitable Python for you)
+  - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+  - Windows: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+  - or Python 3.10+ with pip
 - macOS, Windows or Linux
 - [ffmpeg](https://ffmpeg.org/) (recommended, so yt-dlp can merge video and audio)
   - macOS: `brew install ffmpeg`
@@ -44,6 +47,31 @@ Supported providers: **Gemini**, **Anthropic (Claude)**, **OpenAI**. Adding anot
 
 ## Install
 
+### Just use it (one line)
+
+```bash
+uv tool install "clip2lesson[all] @ git+https://github.com/177el0n/clip2lesson"
+clip2lesson ui
+```
+
+This puts the `clip2lesson` command on your PATH. Update later with `uv tool upgrade clip2lesson`.
+
+### From a clone (to edit the code or the template)
+
+```bash
+git clone https://github.com/177el0n/clip2lesson.git
+cd clip2lesson
+uv sync --all-extras
+uv run clip2lesson ui
+```
+
+Prefix commands with `uv run` (e.g. `uv run clip2lesson "<url>"`), or activate `.venv` yourself.
+
+Want a lighter install? Pick only what you need, e.g. `uv sync --extra ui --extra gemini` for the Gemini video mode without Whisper.
+
+<details>
+<summary>Without uv (pip)</summary>
+
 ```bash
 git clone https://github.com/177el0n/clip2lesson.git
 cd clip2lesson
@@ -52,7 +80,9 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[all]"
 ```
 
-Want a lighter install? Pick only what you need, e.g. `pip install -e ".[ui,gemini]"` for the Gemini video mode without Whisper.
+</details>
+
+> In the examples below, run `clip2lesson ...` as `uv run clip2lesson ...` if you installed from a clone with uv.
 
 ## Usage
 
@@ -138,9 +168,11 @@ Ideas and pull requests are welcome. Please open an issue first for larger chang
 ## Development
 
 ```bash
-pip install -e ".[all]"
-python -m unittest discover -s tests
+uv sync --all-extras
+uv run python -m unittest discover -s tests
 ```
+
+Commit `uv.lock` whenever dependencies change (`uv lock`).
 
 Project layout:
 
