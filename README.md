@@ -67,7 +67,7 @@ uv run clip2lesson ui
 
 Prefix commands with `uv run` (e.g. `uv run clip2lesson "<url>"`), or activate `.venv` yourself.
 
-Want a lighter install? Pick only what you need, e.g. `uv sync --extra ui --extra gemini` for the Gemini video mode without Whisper.
+Want a lighter install? Pick only what you need, e.g. `uv sync --extra gemini` for the Gemini video mode without Whisper.
 
 <details>
 <summary>Without uv (pip)</summary>
@@ -92,7 +92,9 @@ pip install -e ".[all]"
 clip2lesson ui
 ```
 
-Your browser opens at `http://127.0.0.1:7860`. Paste a URL, choose a provider, paste your API key, and click **Generate lesson**. The UI runs only on your machine.
+Your browser opens at `http://127.0.0.1:7860`. Paste a URL, choose a provider, paste your API key, and click **Generate lesson**. Progress is shown live, and every lesson you have generated is listed so you can reopen it (with click-to-seek video).
+
+The UI is built on the Python standard library only and listens on `127.0.0.1`, so it is reachable only from your own machine. Options: `--port 7861`, `--out <folder>`, `--no-browser`.
 
 ### Command line
 
@@ -156,7 +158,6 @@ clip2lesson is meant for **personal study**.
 
 ## Roadmap
 
-- [ ] Stream progress live in the web UI
 - [ ] Faster transcription on Apple Silicon (`mlx-whisper`)
 - [ ] Use an existing subtitle or transcript file instead of transcribing
 - [ ] Capture slide frames at scene changes and embed them in the lesson
@@ -179,7 +180,7 @@ Project layout:
 ```
 src/clip2lesson/
 ├── cli.py         # command line entry point
-├── ui.py          # Gradio web UI
+├── ui.py          # local web UI (standard library only)
 ├── pipeline.py    # orchestrates the steps
 ├── download.py    # yt-dlp / local files
 ├── transcribe.py  # faster-whisper

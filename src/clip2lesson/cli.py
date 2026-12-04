@@ -27,11 +27,16 @@ def _load_env() -> None:
 def _cmd_ui(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="clip2lesson ui")
     parser.add_argument("--port", type=int, default=7860)
-    parser.add_argument("--share", action="store_true", help="Create a public Gradio link (not recommended)")
+    parser.add_argument("-o", "--out", type=Path, default=Path("output"), help="Where lessons are saved")
+    parser.add_argument("--no-browser", action="store_true", help="Do not open the browser automatically")
     args = parser.parse_args(argv)
     from .ui import launch
 
-    launch(port=args.port, share=args.share)
+    try:
+        launch(port=args.port, out_root=args.out, open_browser=not args.no_browser)
+    except OSError as exc:
+        print(f"Error: could not start the UI on port {args.port} ({exc}). Try --port 7861.", file=sys.stderr)
+        return 1
     return 0
 
 

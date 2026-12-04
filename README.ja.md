@@ -66,7 +66,7 @@ uv run clip2lesson ui
 
 コマンドの前に `uv run` を付けて実行します（例：`uv run clip2lesson "<URL>"`）。
 
-必要なものだけ入れることもできます。例：Whisper を使わず Gemini の動画モードだけ使う場合は `uv sync --extra ui --extra gemini`
+必要なものだけ入れることもできます。例：Whisper を使わず Gemini の動画モードだけ使う場合は `uv sync --extra gemini`
 
 <details>
 <summary>uv を使わない場合（pip）</summary>
@@ -91,7 +91,9 @@ pip install -e ".[all]"
 clip2lesson ui
 ```
 
-ブラウザで `http://127.0.0.1:7860` が開きます。URL を貼り、プロバイダを選んで API キーを入力し、**Generate lesson** を押すだけです。UI は自分の PC 上でのみ動作します。
+ブラウザで `http://127.0.0.1:7860` が開きます。URL を貼り、プロバイダを選んで API キーを入力し、**Generate lesson** を押すだけです。進捗はリアルタイムで表示され、生成済みの教材は一覧から開き直せます（動画のクリック再生にも対応）。
+
+UI は Python 標準ライブラリだけで動き、`127.0.0.1` でのみ待ち受けるため、自分の PC からしかアクセスできません。オプション：`--port 7861`、`--out <フォルダ>`、`--no-browser`
 
 ### コマンドライン
 

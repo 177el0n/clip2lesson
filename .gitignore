@@ -25,6 +25,3 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Gradio
-.gradio/
-flagged/
